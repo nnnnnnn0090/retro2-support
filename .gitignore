@@ -1,0 +1,8 @@
+build/
+dist/
+.DS_Store
+module/system/framework/*.jar
+module/system/lib64/*.so
+module/system/bin/suboled
+module/system/app/
+module/system/product/overlay/*.apk

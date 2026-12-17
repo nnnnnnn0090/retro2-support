@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LineageOS の設定（lineageos.platform）に、RETRO II 用のキー処理を追加するオーバーレイ -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.nnnnnnn0090.retro2.overlay.lineage">
+    <overlay android:targetPackage="lineageos.platform"
+        android:isStatic="true"
+        android:priority="900" />
+    <application android:hasCode="false" />
+</manifest>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.nnnnnnn0090.retro2.settings"
+    android:versionCode="1"
+    android:versionName="0.1">
+
+    <!-- 設定値は Settings.Global に書く。権限はモジュールの service.sh が pm grant で付ける。 -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_retro2"
+        android:theme="@android:style/Theme.DeviceDefault.DayNight">
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <!-- F1〜F4 の長押しで開く -->
+            <intent-filter>
+                <action android:name="io.github.nnnnnnn0090.retro2.action.FKEY_SETTINGS" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <!-- 設定アプリのトップに項目を出す -->
+            <intent-filter>
+                <action android:name="com.android.settings.action.EXTRA_SETTINGS" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.homepage" />
+            <meta-data android:name="com.android.settings.title"
+                android:resource="@string/app_name" />
+            <meta-data android:name="com.android.settings.summary"
+                android:resource="@string/tile_summary" />
+            <meta-data android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_retro2" />
+            <meta-data android:name="com.android.settings.order" android:value="-10" />
+        </activity>
+    </application>
+</manifest>
