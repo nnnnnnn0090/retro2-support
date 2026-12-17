@@ -1,6 +1,6 @@
 id=retro2_support
 name=Mode1 RETRO II 対応パック
-version=v0.2
-versionCode=2
+version=v0.3
+versionCode=3
 author=nnnnnnn0090
 description=crDroid（LineageOS 系 GSI）で、純正 Android 13 にあった RETRO II 専用機能（蓋の連動・サブ画面・F1〜F4 キー）を動かします。

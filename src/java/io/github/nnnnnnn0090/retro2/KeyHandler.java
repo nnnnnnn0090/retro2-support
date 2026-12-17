@@ -112,7 +112,9 @@ public final class KeyHandler implements DeviceKeyHandler {
     private KeyEvent handleFkey(KeyEvent ev, int n) {
         if (ev.getAction() == KeyEvent.ACTION_DOWN) {
             if (ev.getRepeatCount() != 0) return mFkeyConsumed[n] ? null : ev;
-            if (!mReady || Prefs.getInt(mContext, Prefs.FKEY_DISABLED, 0) == 1 || !isInteractive()) {
+            if (!mReady || Prefs.getInt(mContext, Prefs.FKEY_DISABLED, 0) == 1 || !isInteractive()
+                    || (n == 2 || n == 3) && isImeShowing()) {
+                // III（あ/A/1）・IV（記号）は、文字入力中はキーボードに渡す（純正と同じ）
                 mFkeyConsumed[n] = false;
                 return ev;
             }
@@ -361,6 +363,26 @@ public final class KeyHandler implements DeviceKeyHandler {
             PowerManager pm = mContext.getSystemService(PowerManager.class);
             return pm != null && pm.isInteractive();
         } catch (Throwable t) {
+            return false;
+        }
+    }
+
+    private Object mWmInternal;
+    private Method mImeHeight;
+
+    /** 画面にキーボード（入力方法のウィンドウ）が出ているか。 */
+    private boolean isImeShowing() {
+        try {
+            if (mImeHeight == null) {
+                ClassLoader cl = KeyHandler.class.getClassLoader();
+                Class<?> wmi = Class.forName("com.android.server.wm.WindowManagerInternal", false, cl);
+                Class<?> ls = Class.forName("com.android.server.LocalServices", false, cl);
+                mWmInternal = ls.getMethod("getService", Class.class).invoke(null, wmi);
+                mImeHeight = wmi.getMethod("getInputMethodWindowVisibleHeight", int.class);
+            }
+            return (int) mImeHeight.invoke(mWmInternal, android.view.Display.DEFAULT_DISPLAY) > 0;
+        } catch (Throwable t) {
+            Log.w(TAG, "キーボードの表示状態を調べられません", t);
             return false;
         }
     }
